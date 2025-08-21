@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>M U Group – Animated Hero</title>
+  <style>
+    /* —— Reset & Base —— */
+    * { margin:0; padding:0; box-sizing:border-box }
+    body,html { height:100%; font-family:'Segoe UI',sans-serif; overflow-x:hidden }
+
+    /* —— Navbar —— */
+    .navbar {
+      position:fixed; top:0; left:0; right:0;
+      display:flex; justify-content:space-between;
+      align-items:center; padding:1rem 2rem;
+      background:rgba(30,60,114,0.85); color:#fff;
+      z-index:1000;
+    }
+    .navbar .logo { font-weight:bold }
+    .navbar .nav-links { list-style:none; display:flex; gap:1rem }
+    .navbar a { color:#fff; text-decoration:none; }
+
+    /* —— Hero Layout —— */
+    .hero {
+      padding-top:4rem; /* make room for nav */
+      height:calc(100vh - 4rem);
+      display:flex; align-items:center; justify-content:center;
+      background:#f5f7fa;
+      overflow:hidden;
+    }
+    .hero-inner {
+      display:flex; align-items:center; max-width:1200px;
+      width:100%; padding:0 1rem; gap:2rem;
+    }
+    .hero-image, .hero-content { flex:1 }
+
+    .hero-image {
+      overflow:hidden; /* clip overflow from scroll transform */
+    }
+    .hero-image img {
+      display:block; width:100%; max-width:500px;
+      border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      /* base transform and smooth transitions */
+      transform: translateY(0) scale(1);
+      transition: transform 0.3s ease-out;
+    }
+    /* Hover anywhere on hero to gently scale image */
+    .hero:hover .hero-image img {
+      transform: translateY(var(--scrollY,0)) scale(1.05);
+    }
+
+    .hero-content h1 {
+      font-size:clamp(2rem,6vw,3rem); color:#1e3c72;
+      margin-bottom:1rem;
+    }
+    .hero-content p {
+      font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.5;
+      margin-bottom:2rem; color:#333;
+    }
+    .cta-btn {
+      padding:0.75rem 2rem; font-size:1rem;
+      background:#ff7e5f; color:#fff; border:none;
+      border-radius:4px; cursor:pointer;
+      transition:background .2s;
+    }
+    .cta-btn:hover { background:#eb6750 }
+
+    /* —— Scroll-fade for content —— */
+    .fade-on-scroll { opacity:1; transition:opacity .2s ease-out }
+
+    /* —— Media —— */
+    @media (max-width:900px) {
+      .hero-inner { flex-direction:column-reverse; text-align:center }
+      .hero-image img { max-width:80% }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">M U Group</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-image">
+        <img
+          src="images/image3.png"
+          alt="Road Construction"
+          id="hero-img"
+        />
+      </div>
+      <div class="hero-content fade-on-scroll" id="hero-text">
+        <h1>M U Group of Company</h1>
+        <p>
+          Building safer roads and smarter cities with precision-engineered
+          construction and innovative road-furniture solutions.
+        </p>
+        <button class="cta-btn">Get in Touch</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Scroll effect: translateY on image + fade out content
+    const img = document.getElementById('hero-img');
+    const text = document.getElementById('hero-text');
+    window.addEventListener('scroll', () => {
+      const sc = window.scrollY;
+      // move image up as you scroll down (multiplier = 0.3)
+      img.style.transform = `translateY(${sc * 0.3}px) scale(${ document.querySelector('.hero:hover') ? 1.05 : 1 })`;
+      // store scrollY in CSS var so hover scale keeps translation
+      img.parentElement.style.setProperty('--scrollY', `${sc * 0.3}px`);
+      // fade text out after 200px scroll
+      const opacity = Math.max(1 - sc / 200, 0);
+      text.style.opacity = opacity;
+    });
+
+    // Optional: mouse hover anywhere for a slight parallax tilt
+    document.querySelector('.hero').addEventListener('mousemove', e => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const x = (e.clientX / w - 0.5) * 10;  // tilt range ±5deg
+      const y = (e.clientY / h - 0.5) * 10;
+      img.style.transform = img.style.transform.replace(/rotate.*\)/,'')
+        + ` rotateX(${ -y }deg) rotateY(${ x }deg)`;
+    });
+    document.querySelector('.hero').addEventListener('mouseleave', () => {
+      img.style.transform = img.style.transform.replace(/rotate.*\)/,'');
+    });
+  </script>
+
+</body>
+</html>

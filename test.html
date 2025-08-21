@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>M U Group of Company – Landing Page</title>
+  <style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+
+    /* 1) Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(30, 60, 114, 0.85);
+      color: #fff; z-index: 1000;
+    }
+    .navbar .logo { font-size: 1.25rem; font-weight: bold; }
+    .navbar .nav-links {
+      list-style: none;
+      display: flex; gap: 1.5rem;
+    }
+    .navbar .nav-links a {
+      color: #fff; text-decoration: none;
+      font-size: 0.95rem; transition: opacity 0.2s;
+    }
+    .navbar .nav-links a:hover { opacity: 0.7; }
+
+    /* 2) Hero adjustments to account for fixed nav */
+    .hero {
+      padding-top: 4rem;               /* space for navbar */
+      position: relative;
+      width: 100%; height: calc(100vh - 4rem);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      background: linear-gradient(-45deg,
+        #1e3c72, #2a5298, #1e3c72, #2a5298
+      );
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      padding: 0 1rem;
+    }
+
+    /* 3) Typographic animations */
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+      animation-delay: 0.5s;
+    }
+    .hero p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      margin-top: 1rem; max-width: 600px; line-height: 1.5;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards;
+      animation-delay: 1s;
+    }
+
+    /* 4) Button animation */
+    .hero .cta-btn {
+      margin-top: 2rem; padding: 0.75rem 2rem;
+      font-size: 1rem; color: #fff;
+      background: #ff7e5f; border: none;
+      border-radius: 4px; cursor: pointer;
+      transform: translateY(20px); opacity: 0;
+      animation: slideUp 1s forwards;
+      animation-delay: 1.6s;
+      transition: background 0.3s;
+    }
+    .hero .cta-btn:hover { background: #eb6750; }
+
+    /* 5) Keyframes */
+    @keyframes gradientBG {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 6) Responsive tweak for nav links */
+    @media (max-width: 600px) {
+      .navbar .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">M U Group</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <h1>M U Group of Company</h1>
+    <p>
+      Building safer roads and smarter cities with precision-engineered construction
+      and innovative road furniture solutions.
+    </p>
+    <button class="cta-btn">Get in Touch</button>
+  </section>
+
+</body>
+</html>

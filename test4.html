@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stylish Navbar + Spotlight Text</title>
+    <link rel="stylesheet" href="test4.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: black;
+            overflow-x: hidden;
+            /* ✅ allow vertical scroll, block horizontal scroll only */
+            font-family: 'Arial', sans-serif;
+        }
+
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-items a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        /* Hover & Focus underline animation */
+        .nav-items a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-items a:hover,
+        .nav-items a:focus {
+            color: #ffd700;
+            /* gold */
+        }
+
+        .nav-items a:hover::after,
+        .nav-items a:focus::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .navbar::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -200px;
+            width: 300px;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 70%);
+            filter: blur(50px);
+            animation: moveBlur 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveBlur {
+            0% {
+                left: -300px;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* ---------- SPOTLIGHT TEXT ---------- */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        .spotlight-text {
+            display: inline-block;
+            font-size: 60px;
+            font-weight: bold;
+            line-height: 1;
+            /* remove spacing below text */
+            background: white;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+
+            /* Spotlight Mask */
+            -webkit-mask-image: radial-gradient(circle 250px at center, white 0%, transparent 100%);
+            mask-image: radial-gradient(circle 250px at center, white 0%, transparent 100%);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: 500px 500px;
+            mask-size: 500px 500px;
+
+            transition: mask-position 0.05s ease;
+        }
+    </style>
+</head>
+
+<body class="b">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-items">
+            <a href="#">Home</a>
+            <a href="#">Services</a>
+            <a href="#">Projects</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <!-- SPOTLIGHT TEXT -->
+    <div class="container ">
+        <div class="spotlight-text " id="spotText" style="text-align: center;">
+            <h2> MU GROUP OF COMPANY<br></h2>
+
+            <h3> We Build Roads that Connect the Future</h3>
+            <h6>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nobis at quis, vitae perspiciatis, expedita
+                corrupti.</h6>
+        </div>
+
+
+    </div>
+
+
+
+
+    <section class="projects-section">
+        <h2 class="projects-title">Our Projects</h2>
+
+        <div class="project-card left">
+            <img src="images/image1.png" alt="Project 1">
+        </div>
+
+        <div class="project-card right">
+            <img src="images/image2.png" alt="Project 2">
+        </div>
+
+        <div class="project-card left">
+            <img src="images/image3.png" alt="Project 3">
+        </div>
+
+        <div class="project-card right">
+            <img src="images/image5.png" alt="Project 4">
+        </div>
+
+        <div class="project-card left">
+            <img src="images/image4.png" alt="Project 5">
+        </div>
+    </section>
+    <section class="center-section">
+        <div class="vertical-line"></div>
+        <div class="text-container">
+            <div class="text-left">
+                <p>We build roads with precision and quality.</p>
+            </div>
+            <div class="text-right">
+                <p>Ensuring safety and sustainability for all.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+
+        const text = document.getElementById('spotText');
+        let timeout;
+        let mouseMoving = false;
+        let animationFrameId;
+        let autoX = 0;
+        let direction = 1;
+
+        function moveSpotlightAuto() {
+            const rect = text.getBoundingClientRect();
+            autoX += direction * 2; // speed
+            if (autoX >= rect.width || autoX <= 0) direction *= -1;
+
+            const centerY = rect.height / 2;
+            text.style.webkitMaskPosition = `${autoX}px ${centerY}px`;
+            text.style.maskPosition = `${autoX}px ${centerY}px`;
+
+            animationFrameId = requestAnimationFrame(moveSpotlightAuto);
+        }
+
+        function resetToAutoMove() {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = requestAnimationFrame(moveSpotlightAuto);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            mouseMoving = true;
+            cancelAnimationFrame(animationFrameId);
+
+            const rect = text.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            text.style.webkitMaskPosition = `${x}px ${y}px`;
+            text.style.maskPosition = `${x}px ${y}px`;
+
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                mouseMoving = false;
+                autoX = x; // resume from last x
+                direction = (x > rect.width / 2) ? -1 : 1;
+                resetToAutoMove();
+            }, 2000); // wait 2 seconds of no movement
+        });
+
+        // Start auto movement initially
+        resetToAutoMove();
+
+
+    </script>
+    <script src="test4.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MU Group of Company</title>
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <link rel=" stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css" />
+
+</head>
+
+<body class="container text-center">
+    <div class="row">
+
+        <div class="conatainer">
+            <nav class="row navbar">
+                <div class="col-3 d-flex align-items-center">
+                    <div class="d-flex align-items-center w-100">
+                        <div class="me-2">
+                            <img src="images/logo.jpg" alt="MU Logo" class="img-fluid w-50" />
+                        </div>
+                        <!-- <div class="text-start">
+                            <div class="fw-bold small lh-sm">M U GROUP OF<br />COMPANY</div>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="col-9 d-flex align-items-center justify-content-end">
+                    <!-- Optional mobile menu toggle, hidden for now -->
+                    <button class="btn btn-light d-lg-none me-2" onclick="toggleMenu()">☰</button>
+
+                    <!-- Navigation pills (visible on large screens) -->
+                    <ul class="nav nav-pills nav-fill gap-2 p-1 small bg-secondary rounded-5 shadow-sm w-100 d-none d-lg-flex"
+                        id="pillNav2" role="tablist"
+                        style="--bs-nav-link-color: var(--bs-white); --bs-nav-pills-link-active-color: var(--bs-secondary); --bs-nav-pills-link-active-bg: var(--bs-white);">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active rounded-5" id="home-tab2" data-bs-toggle="tab" type="button"
+                                role="tab" aria-selected="true">Home</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-5" id="profile-tab2" data-bs-toggle="tab" type="button"
+                                role="tab" aria-selected="false">Profile</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-5" id="contact-tab2" data-bs-toggle="tab" type="button"
+                                role="tab" aria-selected="false">Contact</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-5" id="contact-tab2" data-bs-toggle="tab" type="button"
+                                role="tab" aria-selected="false">Contact</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link rounded-5" id="contact-tab2" data-bs-toggle="tab" type="button"
+                                role="tab" aria-selected="false">Contact</button>
+                        </li>
+                    </ul>
+                </div>
+
+            </nav>
+        </div>
+
+    </div>
+    <!-- Section: Hero with Video Background and H2 -->
+    <div class="row d-flex">
+        <section class="container-fluid position-relative">
+            <div class="row">
+                <div>
+                    <video id="bgvideo" autoplay muted loop playsinline class="w-100 position-absolute top-0 start-0 z-n1">
+                        <source src="videos/introVideo.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="col-12 d-flex align-items-center justify-content-center" style="min-height: 800px;">
+                    <h2 class="text-white text-center fw-bold">Road Works and Furniture That Lead the Way in Safety.
+                    </h2>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Section: Our Values -->
+    <section class="row py-5">
+
+        <div class="container d-flex">
+            <div class="row">
+                <div class="col">
+                    <h2 class="fw-bold mb-3">Our Values</h2>
+                    <p>
+                        D R Group of Companies is a trusted name in the construction and infrastructure industry,
+                        dedicated
+                        to delivering high-quality, reliable, and sustainable projects across residential, commercial,
+                        and
+                        industrial sectors...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Mission -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col">
+                <h2 class="fw-bold mb-3">Mission</h2>
+                <p>
+                    To be a leading force in construction and infrastructure development by delivering high-quality,
+                    innovative, and sustainable solutions that contribute to community growth and customer
+                    success...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Services -->
+    <section class="container py-5">
+        <div class="row">
+            <div class="col">
+                <h2 class="fw-bold text-center mb-5">Our Services</h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/jamie-street-dQLgop4tnsc-unsplash.jpg" class="img-fluid mb-3"
+                        alt="Road Civil Work">
+                    <h4>Road Civil Work</h4>
+                    <p>We undertake complete civil works for road construction...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/b13609.jpeg" class="img-fluid mb-3" alt="Road Furniture">
+                    <h4>Road Furniture</h4>
+                    <p>We install high-quality road furniture...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/jamie-street-dQLgop4tnsc-unsplash.jpg" class="img-fluid mb-3" alt="Barriers">
+                    <h4>Safety Barriers</h4>
+                    <p>Deployment of metal, plastic, and concrete barriers...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/b13609.jpeg" class="img-fluid mb-3" alt="Street Lighting">
+                    <h4>Street Lighting</h4>
+                    <p>Setup of energy-efficient street lights...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/jamie-street-dQLgop4tnsc-unsplash.jpg" class="img-fluid mb-3"
+                        alt="Drainage System">
+                    <h4>Drainage Work</h4>
+                    <p>Construction of road drainage, sidewalks...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/b13609.jpeg" class="img-fluid mb-3" alt="Speed Breakers">
+                    <h4>Speed Breakers</h4>
+                    <p>Installation of speed humps, rumble strips...</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <img src="images/jamie-street-dQLgop4tnsc-unsplash.jpg" class="img-fluid mb-3"
+                        alt="Road Maintenance">
+                    <h4>Maintenance Services</h4>
+                    <p>Scheduled and emergency maintenance services...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="images/about-us.jpg" alt="About MU Group of Company" />
+            </div>
+
+            <div class="about-content">
+                <h2>About Us</h2>
+                <p class="intro">
+                    <strong>M U Group of Company</strong> is a trusted name in road infrastructure and safety. We
+                    specialize in
+                    delivering top-notch road civil work and installing durable, high-quality road furniture — building
+                    the
+                    foundation for safer, smarter roads.
+                </p>
+
+                <div class="about-block">
+                    <h3>Our Mission</h3>
+                    <p>To build safe and sustainable infrastructure that empowers mobility and public safety across
+                        regions.</p>
+                </div>
+
+                <div class="about-block">
+                    <h3>Our Vision</h3>
+                    <p>We envision a future where every road is equipped with modern civil standards and smart safety
+                        solutions.</p>
+                </div>
+
+                <div class="about-block">
+                    <h3>Why Choose Us</h3>
+                    <ul>
+                        <li>Experienced and skilled civil engineering team</li>
+                        <li>High-quality road furniture and materials</li>
+                        <li>On-time project delivery</li>
+                        <li>Affordable and reliable service</li>
+                        <li>Client-first approach and transparent workflow</li>
+                    </ul>
+                </div>
+
+                <div class="about-block contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>Phone:</strong> 8527337689</p>
+                    <p><strong>Email:</strong> m_u_group5123@yahoo.com</p>
+                    <p><strong>Address:</strong> C4/501, Pramukh Destiny, Chharwada Road, Vapi GIDC, Vapi - 396195</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+
+
+
+    <button id="scrollTopBtn" title="Go to top">↑</button>
+
+    <footer>
+        <p>&copy; 2025 MU Group of Company. All rights reserved.</p>
+    </footer>
+
+    <script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Optional: Show scroll button
+        window.onscroll = function () {
+            const btn = document.getElementById("scrollTopBtn");
+            btn.style.display = (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) ? "block" : "none";
+        };
+
+        document.getElementById("scrollTopBtn").onclick = function () {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        };
+  
+    </script>
+</body>
+
+</html>
